@@ -1,0 +1,24 @@
+.wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px 100px; position: relative; z-index: 1; }
+.secHeader { margin-bottom: 28px; }
+.title { font-size: 1.8rem; font-weight: 800; color: #fff; margin-bottom: 6px; }
+.sub { color: var(--muted2); font-size: .95rem; }
+
+.statsGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 14px; margin-bottom: 20px; }
+.statCard { text-align: center; }
+.statIcon { font-size: 1.8rem; margin-bottom: 8px; }
+.statValue { font-size: 1.7rem; font-weight: 800; color: #fff; }
+.statLabel { font-size: .78rem; color: var(--muted2); margin-top: 4px; }
+
+.xpCard { margin-bottom: 20px; }
+.xpHeader { display: flex; justify-content: space-between; font-size: .85rem; color: var(--muted2); margin-bottom: 10px; }
+.progressBar { height: 10px; background: rgba(255,255,255,.1); border-radius: 5px; overflow: hidden; }
+.progressFill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 5px; transition: width .8s ease; }
+
+.histTitle { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 16px; direction: rtl; }
+.empty { text-align: center; color: var(--muted); padding: 30px 0; }
+.histItem { display: flex; align-items: center; gap: 14px; padding: 12px; background: var(--glass); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; }
+.histIcon { font-size: 1.4rem; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; background: rgba(99,102,241,.15); border-radius: 10px; flex-shrink: 0; }
+.histInfo { flex: 1; min-width: 0; }
+.histTitle2 { font-size: .88rem; color: #fff; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.histMeta { font-size: .76rem; color: var(--muted2); margin-top: 2px; }
+.histBadge { font-size: .72rem; padding: 3px 9px; border-radius: 20px; background: rgba(99,102,241,.2); color: var(--accent); white-space: nowrap; }

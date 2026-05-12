@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="TAY.AI — منصة تعليمية ذكية تعمل بالذكاء الاصطناعي. ملخصات، اختبارات، بطاقات تعليمية ومزيد.">
+<title>TAY.AI — منصة التعلم الذكي</title>
+<link rel="stylesheet" href="/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">🎓</div>
+    <span><em>TAY</em>.AI</span>
+  </div>
+  <nav>
+    <button class="tab active" onclick="showSec('ai',this)">🤖 الذكاء الاصطناعي</button>
+    <button class="tab" onclick="showSec('dashboard',this)">📊 لوحة التحكم</button>
+    <button class="tab" onclick="showSec('courses',this)">📘 الكورسات</button>
+    <button class="tab" onclick="showSec('fun',this)">🎮 منطقة المرح</button>
+  </nav>
+  <div class="status-pill"><div class="dot"></div>النظام يعمل</div>
+</header>
+
+<!-- ══ AI STUDY SECTION ══ -->
+<div class="section active" id="ai">
+  <div class="sec-header">
+    <h1 class="sec-title">محرك الذكاء الاصطناعي <span class="badge badge-purple">Gemini 2.5</span></h1>
+    <p class="sec-sub">ارفع ملف PDF أو الصق النص — احصل على ملخص، اختبار، أو بطاقات تعليمية فورًا</p>
+  </div>
+  <div class="card">
+    <!-- Upload Zone -->
+    <div class="upload-zone" id="upload-zone" onclick="triggerUpload()" ondragover="dragOver(event)" ondrop="dropFile(event)" ondragleave="dragLeave()">
+      <div class="upload-icon">📄</div>
+      <strong>اسحب وأفلت PDF هنا</strong>
+      <p id="upload-label">أو انقر للتصفح — يدعم PDF و TXT</p>
+    </div>
+    <input type="file" id="file-input" accept=".pdf,.txt" style="display:none" onchange="handleFile(this.files[0])">
+
+    <div style="text-align:center;margin:12px 0;color:var(--muted);font-size:.82rem">— أو الصق النص مباشرة —</div>
+
+    <textarea class="paste-box" id="user-text" placeholder="الصق ملاحظاتك الدراسية، مقتطف من الكتاب، أو أي نص هنا..." dir="rtl"></textarea>
+    <div class="char-count" id="char-count">0 حرف</div>
+
+    <!-- سؤال الشرح -->
+    <div id="explain-row" style="display:none;margin-bottom:14px">
+      <input type="text" id="explain-question" placeholder="اكتب سؤالك هنا (اختياري)..." dir="rtl"
+        style="width:100%;padding:10px 14px;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Inter',sans-serif;font-size:.88rem;outline:none">
+    </div>
+
+    <!-- AI Mode Tabs -->
+    <div class="ai-tabs">
+      <button class="ai-tab active" onclick="setMode('summary',this)">📝 ملخص</button>
+      <button class="ai-tab" onclick="setMode('quiz',this);showExplainRow(false)">❓ اختبار MCQ</button>
+      <button class="ai-tab" onclick="setMode('flash',this);showExplainRow(false)">🃏 بطاقات تعليمية</button>
+      <button class="ai-tab" onclick="setMode('explain',this);showExplainRow(true)">💡 شرح مبسط</button>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" id="generate-btn" onclick="runAI()">⚡ توليد</button>
+      <button class="btn btn-ghost" onclick="clearAll()">🗑 مسح الكل</button>
+    </div>
+
+    <!-- Results -->
+    <div id="result-box"></div>
+    <div id="quiz-container"></div>
+    <div id="flashcards-container"></div>
+  </div>
+</div>
+
+<!-- ══ DASHBOARD SECTION ══ -->
+<div class="section" id="dashboard">
+  <div class="sec-header">
+    <h1 class="sec-title">لوحة التحكم</h1>
+    <p class="sec-sub">تتبع تقدمك ونقاطك وسجل جلساتك</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">⚡</div>
+      <div class="stat-value" id="dash-points">0</div>
+      <div class="stat-label">النقاط الكلية</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🏆</div>
+      <div class="stat-value" id="dash-level">1</div>
+      <div class="stat-label">المستوى الحالي</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🎯</div>
+      <div class="stat-value" id="dash-sessions">0</div>
+      <div class="stat-label">الجلسات</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📄</div>
+      <div class="stat-value" id="dash-cards">0</div>
+      <div class="stat-label">الملفات المولّدة</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span style="font-size:.88rem;color:var(--muted2)">تقدم المستوى</span>
+      <span style="font-size:.82rem;color:var(--accent)" id="xp-label">XP</span>
+    </div>
+    <div class="progress-bar" style="height:10px">
+      <div class="progress-fill" id="xp-fill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:1rem;font-weight:700;color:#fff;margin-bottom:16px;direction:rtl">📋 السجل الأخير</h3>
+    <div id="history-list"></div>
+  </div>
+</div>
+
+<!-- ══ COURSES SECTION ══ -->
+<div class="section" id="courses">
+  <div class="sec-header">
+    <h1 class="sec-title">مكتبة الكورسات</h1>
+    <p class="sec-sub">أفضل منصات التعلم المجاني للطلاب العرب</p>
+  </div>
+  <div class="courses-grid">
+    <div class="card" style="text-align:center">
+      <div class="c-logo" style="width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 14px">م</div>
+      <h3>معارف</h3>
+      <p style="color:var(--muted2);font-size:.82rem;margin:8px 0 16px;line-height:1.5">محتوى تعليمي عربي مجاني يشمل العلوم والرياضيات والإنسانيات</p>
+      <a class="course-link" href="https://www.maaref.com/" target="_blank">استكشف الآن ←</a>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="c-logo" style="width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,#10b981,#065f46);display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff;margin:0 auto 14px">E</div>
+      <h3>إدراك</h3>
+      <p style="color:var(--muted2);font-size:.82rem;margin:8px 0 16px;line-height:1.5">منصة MOOC عربية رائدة تقدم مئات الكورسات المجانية المعتمدة</p>
+      <a class="course-link" href="https://www.edraak.org/" target="_blank">استكشف الآن ←</a>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="c-logo" style="width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,#6366f1,#4338ca);display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff;margin:0 auto 14px">C</div>
+      <h3>Coursera</h3>
+      <p style="color:var(--muted2);font-size:.82rem;margin:8px 0 16px;line-height:1.5">كورسات عالمية من أفضل الجامعات — يمكن مراجعة معظمها مجانًا</p>
+      <a class="course-link" href="https://www.coursera.org/courses?query=free" target="_blank">استكشف الآن ←</a>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="c-logo" style="width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,#f59e0b,#d97706);display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff;margin:0 auto 14px">K</div>
+      <h3>Khan Academy</h3>
+      <p style="color:var(--muted2);font-size:.82rem;margin:8px 0 16px;line-height:1.5">تعلم مجاني شامل في الرياضيات والعلوم والبرمجة وأكثر</p>
+      <a class="course-link" href="https://ar.khanacademy.org/" target="_blank">استكشف الآن ←</a>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="c-logo" style="width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,#ef4444,#b91c1c);display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff;margin:0 auto 14px">Y</div>
+      <h3>YouTube EDU</h3>
+      <p style="color:var(--muted2);font-size:.82rem;margin:8px 0 16px;line-height:1.5">مئات الآلاف من الدروس التعليمية المجانية بالعربية والإنجليزية</p>
+      <a class="course-link" href="https://www.youtube.com/education" target="_blank">استكشف الآن ←</a>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="c-logo" style="width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff;margin:0 auto 14px">M</div>
+      <h3>MIT OpenCourseWare</h3>
+      <p style="color:var(--muted2);font-size:.82rem;margin:8px 0 16px;line-height:1.5">مواد أكاديمية مجانية من معهد MIT الشهير في جميع التخصصات</p>
+      <a class="course-link" href="https://ocw.mit.edu/" target="_blank">استكشف الآن ←</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FUN ZONE SECTION ══ -->
+<div class="section" id="fun">
+  <div class="sec-header">
+    <h1 class="sec-title">منطقة المرح 🎮</h1>
+    <p class="sec-sub">استرح قليلاً بين جلسات الدراسة</p>
+  </div>
+
+  <div class="fun-tabs">
+    <button class="fun-tab active" onclick="showFun('snake',this)">🐍 سنيك</button>
+    <button class="fun-tab" onclick="showFun('ttt',this)">⭕ إكس أو</button>
+    <button class="fun-tab" onclick="showFun('pomodoro',this)">⏱ بومودورو</button>
+  </div>
+
+  <!-- SNAKE -->
+  <div class="fun-panel active" id="panel-snake">
+    <div class="card">
+      <div class="game-wrap">
+        <div class="game-hdr">
+          <div class="score-lbl">النتيجة: <span id="snake-score">0</span></div>
+          <button class="btn btn-green" onclick="startGame()">▶ ابدأ اللعبة</button>
+        </div>
+        <div class="cvs-wrap">
+          <canvas id="snake-canvas" width="420" height="420"></canvas>
+          <div class="cvs-ov" id="cvs-ov">
+            <h2>🐍 سنيك</h2>
+            <p id="ov-msg">اضغط ابدأ للعب!</p>
+            <small style="color:var(--muted)">استخدم أسهم لوحة المفاتيح</small>
+          </div>
+        </div>
+        <p style="font-size:.78rem;color:var(--muted);text-align:center">تحكم: ↑ ↓ ← → على لوحة المفاتيح</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIC TAC TOE -->
+  <div class="fun-panel" id="panel-ttt">
+    <div class="card" style="max-width:360px;margin:0 auto">
+      <h3 style="text-align:center;margin-bottom:16px;color:#fff">⭕ إكس أو</h3>
+      <div class="ttt-status" id="ttt-status">دور: <strong>X</strong></div>
+      <div class="ttt-board">
+        <div class="ttt-cell" id="tc0" onclick="tttClick(0)"></div>
+        <div class="ttt-cell" id="tc1" onclick="tttClick(1)"></div>
+        <div class="ttt-cell" id="tc2" onclick="tttClick(2)"></div>
+        <div class="ttt-cell" id="tc3" onclick="tttClick(3)"></div>
+        <div class="ttt-cell" id="tc4" onclick="tttClick(4)"></div>
+        <div class="ttt-cell" id="tc5" onclick="tttClick(5)"></div>
+        <div class="ttt-cell" id="tc6" onclick="tttClick(6)"></div>
+        <div class="ttt-cell" id="tc7" onclick="tttClick(7)"></div>
+        <div class="ttt-cell" id="tc8" onclick="tttClick(8)"></div>
+      </div>
+      <div style="text-align:center">
+        <button class="btn btn-ghost" onclick="tttReset()">🔄 إعادة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POMODORO -->
+  <div class="fun-panel" id="panel-pomodoro">
+    <div class="card" style="max-width:400px;margin:0 auto">
+      <h3 style="text-align:center;margin-bottom:20px;color:#fff">⏱ مؤقت بومودورو</h3>
+      <div class="pomo-modes" style="margin-bottom:20px">
+        <button class="pomo-mode-btn active" id="pomo-focus" onclick="pomoSetMode('focus')">🎯 تركيز (25د)</button>
+        <button class="pomo-mode-btn" id="pomo-short" onclick="pomoSetMode('short')">☕ استراحة (5د)</button>
+        <button class="pomo-mode-btn" id="pomo-long" onclick="pomoSetMode('long')">🌴 استراحة طويلة (15د)</button>
+      </div>
+      <div class="pomodoro-wrap">
+        <div class="pomo-ring">
+          <svg class="pomo-svg" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="4"/>
+            <circle id="pomo-circle" class="pomo-circle" cx="60" cy="60" r="54"/>
+          </svg>
+          <div style="text-align:center">
+            <div class="pomo-time" id="pomo-display">25:00</div>
+          </div>
+        </div>
+        <div class="pomo-label" id="pomo-mode-label">🎯 وقت التركيز</div>
+        <div class="pomo-btns">
+          <button class="btn btn-primary" id="pomo-start" onclick="pomoToggle()">▶ ابدأ</button>
+          <button class="btn btn-ghost" onclick="pomoReset()">⏹ إيقاف</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MUSIC WIDGET -->
+<div id="aw">
+  <div class="a-info"><strong>Study Beats</strong>Lofi Chill Mix</div>
+  <button id="pbtn" onclick="toggleAudio()">▶</button>
+  <audio id="bg-audio" src="https://cdn.pixabay.com/audio/2022/05/27/audio_1808fbf07a.mp3" loop preload="none"></audio>
+</div>
+
+<script>
+function showFun(panel, el) {
+  document.querySelectorAll('.fun-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.fun-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + panel).classList.add('active');
+  el.classList.add('active');
+}
+function showExplainRow(show) {
+  const r = document.getElementById('explain-row');
+  if (r) r.style.display = show ? 'block' : 'none';
+}
+// Fix tttClick to use IDs
+const _tttClick = window.tttClick;
+window.tttClick = function(i) {
+  if (_tttClick) _tttClick(i);
+  // sync cell display is handled in games.js via querySelectorAll('.ttt-cell')
+};
+</script>
+<script src="/app.js"></script>
+<script src="/games.js"></script>
+</body>
+</html>

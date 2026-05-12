@@ -1,0 +1,43 @@
+.wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px 100px; position: relative; z-index: 1; }
+.secHeader { margin-bottom: 28px; }
+.title { font-size: 1.8rem; font-weight: 800; color: #fff; margin-bottom: 6px; }
+.sub { color: var(--muted2); font-size: .95rem; }
+
+.funTabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.funTab { padding: 8px 20px; border: 1px solid var(--border); border-radius: 10px; background: transparent; color: var(--muted2); font-size: .85rem; font-weight: 500; cursor: pointer; transition: all .2s; font-family: 'Inter',sans-serif; }
+.funTab:hover { background: var(--glass); color: var(--text); }
+.funActive { background: var(--glass) !important; color: #fff !important; border-color: rgba(255,255,255,.2) !important; }
+
+/* SNAKE */
+.gameWrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.gameHdr { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 430px; }
+.scoreLbl { font-size: .95rem; color: var(--muted2); font-weight: 600; }
+.scoreLbl span { color: var(--green); font-size: 1.2rem; font-weight: 800; }
+.cvsWrap { position: relative; border-radius: 14px; overflow: hidden; border: 2px solid var(--border); box-shadow: 0 0 40px rgba(99,102,241,.12); }
+.cvsOv { position: absolute; inset: 0; background: rgba(8,12,22,.85); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; backdrop-filter: blur(4px); }
+.cvsOv h2 { font-size: 1.4rem; font-weight: 800; color: #fff; }
+.cvsOv p { color: var(--muted2); font-size: .9rem; }
+.cvsOv small { color: var(--muted); font-size: .78rem; }
+
+/* TTT */
+.tttWrap { max-width: 340px; margin: 0 auto; text-align: center; }
+.tttWrap h3 { font-size: 1.1rem; color: #fff; margin-bottom: 14px; }
+.tttStatus { font-size: .92rem; color: var(--muted2); margin-bottom: 14px; }
+.tttBoard { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 16px; }
+.tttCell { height: 90px; background: rgba(255,255,255,.05); border: 1px solid var(--border); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 2rem; cursor: pointer; transition: all .18s; }
+.tttCell:hover { background: rgba(99,102,241,.12); border-color: var(--accent); }
+.x { color: #ef4444; }
+.o { color: #6366f1; }
+
+/* POMODORO */
+.pomoWrap { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 10px 0; }
+.pomoWrap h3 { font-size: 1.1rem; color: #fff; }
+.pomoModes { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.pomoBtn { padding: 6px 14px; border: 1px solid var(--border); border-radius: 8px; background: transparent; color: var(--muted2); font-size: .8rem; cursor: pointer; transition: all .18s; font-family: 'Inter',sans-serif; }
+.pomoBtn:hover { background: var(--glass); color: var(--text); }
+.pomoActive { background: var(--accent) !important; color: #fff !important; border-color: var(--accent) !important; }
+.pomoRing { position: relative; width: 200px; height: 200px; display: flex; align-items: center; justify-content: center; }
+.pomoSvg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pomoTime { font-size: 2.5rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; position: relative; z-index: 1; }
+.pomoLabel { font-size: .85rem; color: var(--muted2); }
+.pomoBtns { display: flex; gap: 10px; }
